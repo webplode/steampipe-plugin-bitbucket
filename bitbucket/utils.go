@@ -12,7 +12,7 @@ import (
 	"github.com/turbot/steampipe-plugin-sdk/v5/plugin"
 )
 
-//// Constants
+// // Constants
 const (
 	ColumnDescriptionTitle = "Title of the resource."
 )
@@ -44,11 +44,17 @@ func connect(_ context.Context, d *plugin.QueryData) *bitbucket.Client {
 		panic("'password' must be set in the connection configuration. Edit your connection configuration file and then restart Steampipe")
 	}
 
-	client := bitbucket.NewBasicAuth(username, password)
-
-	// For private bitbucket setup
+	var (
+		client *bitbucket.Client
+		err    error
+	)
 	if baseurl != "" {
-		client.SetApiBaseURL(baseurl)
+		client, err = bitbucket.NewBasicAuthWithBaseUrlStr(username, password, baseurl)
+	} else {
+		client, err = bitbucket.NewBasicAuth(username, password)
+	}
+	if err != nil {
+		panic("failed to initialize Bitbucket API client: " + err.Error())
 	}
 	return client
 }

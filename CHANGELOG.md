@@ -1,3 +1,11 @@
+## v1.3.0-sleek.1 [2026-08-17]
+
+_Bug fixes_
+
+- Restored authenticated workspace discovery after Bitbucket removed the legacy
+  `/2.0/workspaces` endpoint by updating `go-bitbucket` to use
+  `/2.0/user/workspaces` and decode nested workspace-access results.
+
 ## v1.3.0 [2025-10-13]
 
 _Dependencies_
